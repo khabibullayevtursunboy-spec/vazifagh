@@ -1,0 +1,251 @@
+/* ==========================================================================
+   1. UMUMIY VA BAZAVIY SOZLAMALAR
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #333;
+}
+
+/* ==========================================================================
+   2. AUTH (LOGIN & REGISTER) SAHIFALARI UCHUN HEADER VA TUGMALAR
+   ========================================================================== */
+.auth-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    box-sizing: border-box;
+}
+
+.btn-signup {
+    padding: 8px 20px;
+    background-color: #e9ecef;
+    color: #495057;
+    text-decoration: none;
+    border-radius: 20px;
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-signup:hover {
+    background-color: #007bff;
+    color: white;
+}
+
+/* ==========================================================================
+   3. LOGIN VA REGISTRATSIYA FORMASI DIZAYNI
+   ========================================================================== */
+.auth-container {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    margin-top: 60px; /* Headerdan pastroq turishi uchun */
+}
+
+.auth-container h2 {
+    text-align: center;
+    margin-bottom: 24px;
+    color: #333;
+}
+
+.input-group {
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 6px;
+    color: #666;
+    font-size: 14px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+    border-color: #007bff;
+}
+
+/* Formalardagi asosiy tugmalar */
+.btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+}
+
+.btn:hover {
+    background-color: #0056b3;
+}
+
+.switch-form {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #555;
+}
+
+.switch-form a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.switch-form a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   4. ASOSIY SAHIFA (MAIN.HTML) DIZAYNI (PAINT ESKIZI ASOSIDA)
+   ========================================================================== */
+
+/* Yuqori qism (Header) */
+.site-header {
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #007bff;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #333;
+    margin: 0 15px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-menu a:hover {
+    color: #007bff;
+}
+
+.profile {
+    background-color: #e9ecef;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 500;
+    color: #495057;
+    cursor: pointer;
+}
+
+/* Markaziy kontent qismi */
+.main-content {
+    margin-top: 80px; /* Header ostida berkinib qolmasligi uchun */
+    padding: 40px 5%;
+    width: 100%;
+    max-width: 1200px;
+    min-height: calc(100vh - 140px);
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.content-container {
+    display: flex;
+    gap: 40px; /* Rasm va matn orasidagi masofa */
+    align-items: center;
+    width: 100%;
+}
+
+/* Rasm bloki (Chap tomonda) */
+.image-block {
+    flex: 1;
+}
+
+.image-block img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* Matn bloki (O'ng tomonda) */
+.text-block {
+    flex: 1;
+}
+
+.text-block h1 {
+    font-size: 32px;
+    color: #212529;
+    margin-bottom: 20px;
+}
+
+.text-block p {
+    font-size: 16px;
+    color: #6c757d;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.btn-more {
+    padding: 10px 25px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.2s;
+}
+
+.btn-more:hover {
+    background-color: #0056b3;
+}
+
+/* Pastki qism (Footer) */
+.site-footer {
+    background-color: #212529;
+    color: #ffffff;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 14px;
+    width: 100%;
+    margin-top: auto; /* Sahifa pastiga yopishib turishi uchun */
+}

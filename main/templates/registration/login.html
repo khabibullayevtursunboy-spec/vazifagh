@@ -1,0 +1,40 @@
+{% load static %}  
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tizimga kirish</title>
+    <link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body>
+
+    <header class="auth-header">
+        <div class="logo">Sayt</div>
+        <a href="{% url 'register' %}" class="btn-signup">Sign Up</a>
+    </header>
+
+    <div class="auth-container">
+        <h2>Tizimga kirish</h2>
+
+        <form action="{% url 'login' %}" method="POST">
+            {% csrf_token %}
+
+            <div class="input-group">
+                <label for="username">Login yoki Email</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Parol</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <button type="submit" class="btn">Kirish</button>
+        </form>
+
+        <p class="switch-form">Hali ro'yxatdan o'tmagansiz? <a href="{% url 'register' %}">Ro'yxatdan o'tish</a></p>
+    </div>
+
+</body>
+</html>

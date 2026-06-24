@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ro'yxatdan o'tish</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <header class="auth-header">
+        <div class="logo">Sayt</div>
+        <a href="{% url 'login' %}" class="btn-signup">Sign In</a>
+    </header>
+
+    <div class="auth-container">
+        <h2>Ro'yxatdan o'tish</h2>
+
+        <!-- Xatolarni ko'rsatish -->
+        {% if form.errors %}
+            <div style="color: red;">
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form action="{% url 'register' %}" method="POST">
+            {% csrf_token %}
+
+            <div class="input-group">
+                <label for="reg-username">Foydalanuvchi ismi</label>
+                <input type="text" id="reg-username" name="username" required>
+            </div>
+
+            <div class="input-group">
+                <label for="reg-email">Email</label>
+                <input type="email" id="reg-email" name="email" required>
+            </div>
+
+            <div class="input-group">
+                <label for="reg-password">Parol</label>
+                <input type="password" id="reg-password" name="password1" required>
+            </div>
+
+            <div class="input-group">
+                <label for="reg-password2">Parolni tasdiqlang</label>
+                <input type="password" id="reg-password2" name="password2" required>
+            </div>
+
+            <button type="submit" class="btn">Ro'yxatdan o'tish</button>
+        </form>
+
+        <p class="switch-form">Sizda allaqachon hisob bormi?
+            <a href="{% url 'login' %}">Kirish</a>
+        </p>
+    </div>
+
+</body>
+</html>
